@@ -11,7 +11,7 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k !== APP_CACHE && k !== EXT_CACHE) await caches.delete(k);
+    for (const k of await caches.keys()) if (k.startsWith('pizarra-') && k !== APP_CACHE && k !== EXT_CACHE) await caches.delete(k);
     await self.clients.claim();
   })());
 });
